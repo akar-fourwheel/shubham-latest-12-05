@@ -275,7 +275,7 @@ class ConversationManager:
             memory_context = get_memory_context(user_message)
             trimmed_history = self.history[-12:] if len(self.history) > 12 else self.history
             response = client.chat.completions.create(
-                model="gemini-2.0-flash",
+                model="gemini-2.5-flash-lite",
                 messages=[
                     {"role": "system", "content": self.system_prompt},
                     {"role": "system", "content": memory_context or "No extra memory context."},
@@ -347,7 +347,7 @@ Return ONLY valid JSON (no markdown, no explanation):
         try:
             client = _get_llm_client()
             r = client.chat.completions.create(
-                model="gemini-2.0-flash",
+                model="gemini-2.5-flash-lite",
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0,
                 max_tokens=500,
